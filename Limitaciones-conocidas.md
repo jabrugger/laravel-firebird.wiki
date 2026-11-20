@@ -1,0 +1,43 @@
+# Limitaciones conocidas / Known limitations
+
+**[🇪🇸 Español](#-español)** · **[🇬🇧 English](#-english)**
+
+---
+
+## 🇪🇸 Español
+
+- La caja de los nombres de columna del resultado depende de `column_case` (por defecto `natural`: tal como la devuelve Firebird). Con `lower` todos vuelven en minúsculas, incluidos los alias entrecomillados. Ver [Identificadores, caja y comillas](Identificadores-caja-y-comillas).
+- `disableForeignKeyConstraints()`/`enableForeignKeyConstraints()` no hacen nada (Firebird no tiene un interruptor de FK por conexión). `dropAllTables()` elimina las FK antes que las tablas.
+- Las operaciones JSON (`whereJsonContains`, selectores `->`) no están soportadas; las columnas `json()` pasan a `BLOB SUB_TYPE TEXT`.
+- `Schema::rename()` (renombrar tabla) y `renameIndex()` no están soportados por Firebird: ambos lanzan una excepción (en lugar del no-op silencioso del framework para los métodos ausentes).
+- La opción `isolation_level` de la conexión no está soportada (en Firebird el aislamiento es por transacción; `pdo_firebird` solo expone control desde PHP 8.4).
+- `schema:dump` no está soportado (requeriría `isql`/`gbak` en el host).
+- `sharedLock()`/`lock(false)` lanza `RuntimeException`: Firebird solo tiene bloqueo exclusivo de fila (`WITH LOCK`); ignorarlo en silencio quitaría la garantía de concurrencia pedida. Usar `lockForUpdate()`.
+- En servidores 2.5, volver `NOT NULL` una columna con `->change()` escribe el indicador directamente en la tabla de sistema y **no valida las filas existentes**: los NULL ya grabados permanecen y solo aparecen tras un ciclo de backup/restore. Hay que asegurarse de que la columna no tenga NULL antes de modificarla.
+- Las columnas booleanas legadas (`CHAR(1)` creadas por versiones viejas del driver) siguen funcionando para `insert`/`where` con `'0'`/`'1'`; pero en un servidor 3+, `upsert()` con un `bool` de PHP castea la fuente como `BOOLEAN`: para columnas `CHAR(1)` legadas hay que pasar `'0'`/`'1'` (o enteros) en el `upsert`.
+- `orderByRandom()` ignora la semilla.
+- Las constraints CHECK no tienen nombre automático (Laravel no trae un `$table->check()` nativo); el único CHECK que se emite es el que lleva `enum()` en línea.
+- El cliente `fbclient` debe ser compatible con el servidor: un cliente 3.0 contra un servidor 4+/5 falla (`-204 Data type unknown`) al leer tipos nuevos (`TIMESTAMP WITH TIME ZONE`, `DECFLOAT`, `INT128`) o un `CURRENT_TIMESTAMP` crudo.
+- Un **texto** con hora en una columna `DATE` falla (comportamiento de Firebird); los objetos de fecha sí funcionan. Ver [Fechas](Fechas).
+- Si el nombre de una columna viene de datos del usuario, `function_identifiers` en `true` permite que pase una subconsulta: ver [Configuración de la conexión](Configuracion-de-la-conexion).
+- Firebird 2.5 y PHP 8.2 están declarados pero **no se prueban** en la CI ([issue #4](https://github.com/jabrugger/laravel-firebird/issues/4)); el dialecto 1 solo se prueba en local ([issue #3](https://github.com/jabrugger/laravel-firebird/issues/3)).
+
+---
+
+## 🇬🇧 English
+
+- The case of result column names depends on `column_case` (default `natural`: as Firebird returns them). With `lower` every name comes back lowercase, including quoted aliases. See [Identifiers, case and quoting](Identificadores-caja-y-comillas).
+- `disableForeignKeyConstraints()`/`enableForeignKeyConstraints()` do nothing (Firebird has no per-connection FK switch). `dropAllTables()` drops foreign keys before tables.
+- JSON operations (`whereJsonContains`, `->` selectors) are not supported; `json()` columns become `BLOB SUB_TYPE TEXT`.
+- `Schema::rename()` (rename table) and `renameIndex()` are not supported by Firebird: both throw an exception (instead of the framework's silent no-op for missing methods).
+- The connection's `isolation_level` option is not supported (in Firebird isolation is per transaction; `pdo_firebird` only exposes control from PHP 8.4).
+- `schema:dump` is not supported (it would need `isql`/`gbak` on the host).
+- `sharedLock()`/`lock(false)` throws a `RuntimeException`: Firebird only has an exclusive row lock (`WITH LOCK`); silently ignoring it would drop the requested concurrency guarantee. Use `lockForUpdate()`.
+- On 2.5 servers, making a column `NOT NULL` with `->change()` writes the flag directly into the system table and **does not validate existing rows**: NULLs already stored remain and only show up after a backup/restore cycle. Make sure the column has no NULLs before changing it.
+- Legacy boolean columns (`CHAR(1)` created by old driver versions) keep working for `insert`/`where` with `'0'`/`'1'`; but on a 3+ server, `upsert()` with a PHP `bool` casts the source as `BOOLEAN`: for legacy `CHAR(1)` columns pass `'0'`/`'1'` (or integers) in the `upsert`.
+- `orderByRandom()` ignores the seed.
+- CHECK constraints have no automatic name (Laravel has no native `$table->check()`); the only CHECK emitted is the one carried by an inline `enum()`.
+- The `fbclient` library must be compatible with the server: a 3.0 client against a 4+/5 server fails (`-204 Data type unknown`) when reading new types (`TIMESTAMP WITH TIME ZONE`, `DECFLOAT`, `INT128`) or a raw `CURRENT_TIMESTAMP`.
+- A date-time **string** in a `DATE` column fails (Firebird behavior); date objects do work. See [Dates](Fechas).
+- If a column name comes from user input, `function_identifiers` on (the default) lets a subquery through: see [Connection configuration](Configuracion-de-la-conexion).
+- Firebird 2.5 and PHP 8.2 are declared but **not tested** in CI ([issue #4](https://github.com/jabrugger/laravel-firebird/issues/4)); dialect 1 is only tested locally ([issue #3](https://github.com/jabrugger/laravel-firebird/issues/3)).

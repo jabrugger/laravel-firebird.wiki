@@ -1,0 +1,103 @@
+# Relación con el repositorio de Benson / Relationship with Benson's repository
+
+**[🇪🇸 Español](#-español)** · **[🇬🇧 English](#-english)**
+
+---
+
+## 🇪🇸 Español
+
+### Origen
+
+Cadena de origen: [`jacquestvanzuydam/laravel-firebird`](https://github.com/jacquestvanzuydam/laravel-firebird) → [`harrygulliford/laravel-firebird`](https://github.com/harrygulliford/laravel-firebird) → [`bensonsbc/laravel-firebird`](https://github.com/bensonsbc/laravel-firebird) → este repositorio.
+
+Este driver se basa en el fork de **Alexandre Benson Smith** (paquete `benson/laravel-firebird`, [Thor Software](https://thorsoftware.com.br)), que aporta la base y gran parte de sus funcionalidades. **`dasu/laravel-firebird` es un fork mantenido con correcciones propias del driver, pruebas de regresión y documentación en español e inglés.** El espacio de nombres PHP sigue siendo `Benson\LaravelFirebird`.
+
+💜 Apoyá el proyecto original: [github.com/sponsors/bensonsbc](https://github.com/sponsors/bensonsbc)
+
+### Qué cambia respecto del repositorio de Benson
+
+Este fork mantiene correcciones y mejoras del código, con pruebas de regresión y versiones propias en Packagist. Las mejoras de aplicación general se proponen también a [`bensonsbc/laravel-firebird`](https://github.com/bensonsbc/laravel-firebird) como *pull requests*; mientras se revisan, ya están incorporadas en la rama `main` de este repositorio, que reúne los arreglos sobre la `4.x` de Benson más lo propio de este fork (documentación en español e inglés, nombre del paquete, matriz de CI).
+
+El **estado de cada pull request** (abierto, integrado, cerrado) se sigue en el [issue #8](https://github.com/jabrugger/laravel-firebird/issues/8). Lo propuesto hasta ahora:
+
+| PR | Qué hace |
+| --- | --- |
+| [#3](https://github.com/bensonsbc/laravel-firebird/pull/3) | Actualiza tres pruebas que esperaban nombres de columna en minúsculas y documenta `column_case`. |
+| [#4](https://github.com/bensonsbc/laravel-firebird/pull/4) | La introspección de esquema fallaba en dialecto 1 (los alias de metadatos vuelven en mayúsculas). |
+| [#5](https://github.com/bensonsbc/laravel-firebird/pull/5) | `truncate()` ya no pone en cero un generador compartido con otras tablas, ni `dropAllTables()` intenta borrarlo. |
+| [#6](https://github.com/bensonsbc/laravel-firebird/pull/6) | Opción `function_identifiers` para entrecomillar siempre los identificadores. |
+| [#7](https://github.com/bensonsbc/laravel-firebird/pull/7) | PHP 8.5 en la matriz de CI. |
+| [#8](https://github.com/bensonsbc/laravel-firebird/pull/8) | Validación del DSN (rechaza `;` y caracteres de control) y pruebas de fallas de `commit()`. |
+| [#9](https://github.com/bensonsbc/laravel-firebird/pull/9) | Restaura autocommit antes de ejecutar callbacks y eventos de un commit manual. |
+| [#10](https://github.com/bensonsbc/laravel-firebird/pull/10) | Mantiene los parámetros de `exists()` alineados con su SQL, incluyendo unions. |
+| [#11](https://github.com/bensonsbc/laravel-firebird/pull/11) | Permite expresiones SQL en los valores de origen de `upsert()`. |
+| [#12](https://github.com/bensonsbc/laravel-firebird/pull/12) | `dropAllTables()` con claves foráneas legacy (nombres en mayúsculas o mixtos). |
+| [#13](https://github.com/bensonsbc/laravel-firebird/pull/13) | `avg(distinct)` conserva el `distinct` en dialecto 1. |
+| [#14](https://github.com/bensonsbc/laravel-firebird/pull/14) | `whereDate()` ignora la hora en dialecto 1. |
+| [#15](https://github.com/bensonsbc/laravel-firebird/pull/15) | `getViews()` con vistas de más de 8.191 caracteres. |
+| [#16](https://github.com/bensonsbc/laravel-firebird/pull/16) | Columnas calculadas informadas como `generation` virtual en la introspección. |
+| [#17](https://github.com/bensonsbc/laravel-firebird/pull/17) | Objetos de fecha con hora contra columnas `DATE` en dialecto 3. |
+| [#18](https://github.com/bensonsbc/laravel-firebird/pull/18) | `upsert()` partido en lotes (límite de 256 contextos por sentencia). |
+
+Las ramas de los PR se conservan solo mientras el PR siga abierto.
+
+### Créditos / Credits
+
+- **[Alexandre Benson Smith](https://github.com/bensonsbc)** ([Thor Software](https://thorsoftware.com.br)) — autor del fork [`bensonsbc/laravel-firebird`](https://github.com/bensonsbc/laravel-firebird), base de este driver y de gran parte de sus funcionalidades.
+- **[jabrugger](https://github.com/jabrugger)** — mantenimiento de este fork, correcciones del driver, pruebas de regresión y documentación.
+- **[Harry Gulliford](https://github.com/harrygulliford)** — mantenedor del fork base.
+- **[Jacques van Zuydam](https://github.com/jacquestvanzuydam)** — autor original.
+- **Contribuidores**: mariuz, Ricardo Seriani, Victor Vilella, Donny Kurnia, Felipi Franco, Johan Weultjes, Simon Rasmussen, fesoft, selmo47, Maitrepylos, y otros.
+- **Proyecto Firebird**, extensión **`pdo_firebird`** y la **comunidad Laravel**.
+
+Licencia: MIT, la misma del proyecto de origen.
+
+---
+
+## 🇬🇧 English
+
+### Origin
+
+Lineage: [`jacquestvanzuydam/laravel-firebird`](https://github.com/jacquestvanzuydam/laravel-firebird) → [`harrygulliford/laravel-firebird`](https://github.com/harrygulliford/laravel-firebird) → [`bensonsbc/laravel-firebird`](https://github.com/bensonsbc/laravel-firebird) → this repository.
+
+This driver is based on the fork by **Alexandre Benson Smith** (package `benson/laravel-firebird`, [Thor Software](https://thorsoftware.com.br)), which provides its foundation and much of its functionality. **`dasu/laravel-firebird` is a maintained fork with its own driver fixes, regression tests, and Spanish and English documentation.** The PHP namespace is still `Benson\LaravelFirebird`.
+
+💜 Support the original project: [github.com/sponsors/bensonsbc](https://github.com/sponsors/bensonsbc)
+
+### How this differs from Benson's repository
+
+This fork maintains code fixes and improvements, regression tests, and its own Packagist releases. Generally applicable improvements are also proposed to [`bensonsbc/laravel-firebird`](https://github.com/bensonsbc/laravel-firebird) as pull requests; while they are reviewed, they are already included in this repository's `main` branch, which gathers the fixes on top of Benson's `4.x` plus what is specific to this fork (Spanish and English documentation, package name, CI matrix).
+
+The **status of each pull request** (open, merged, closed) is tracked in [issue #8](https://github.com/jabrugger/laravel-firebird/issues/8). Proposed so far:
+
+| PR | What it does |
+| --- | --- |
+| [#3](https://github.com/bensonsbc/laravel-firebird/pull/3) | Updates three tests that expected lowercase column names and documents `column_case`. |
+| [#4](https://github.com/bensonsbc/laravel-firebird/pull/4) | Schema introspection failed in dialect 1 (metadata aliases come back in uppercase). |
+| [#5](https://github.com/bensonsbc/laravel-firebird/pull/5) | `truncate()` no longer zeroes a generator shared with other tables, and `dropAllTables()` no longer tries to drop it. |
+| [#6](https://github.com/bensonsbc/laravel-firebird/pull/6) | `function_identifiers` option to always quote identifiers. |
+| [#7](https://github.com/bensonsbc/laravel-firebird/pull/7) | PHP 8.5 in the CI matrix. |
+| [#8](https://github.com/bensonsbc/laravel-firebird/pull/8) | DSN validation (rejects `;` and control characters) and `commit()` failure tests. |
+| [#9](https://github.com/bensonsbc/laravel-firebird/pull/9) | Restores autocommit before manual-commit callbacks and events run. |
+| [#10](https://github.com/bensonsbc/laravel-firebird/pull/10) | Keeps `exists()` parameters aligned with its SQL, including unions. |
+| [#11](https://github.com/bensonsbc/laravel-firebird/pull/11) | Supports SQL expressions in `upsert()` source values. |
+| [#12](https://github.com/bensonsbc/laravel-firebird/pull/12) | `dropAllTables()` with legacy foreign keys (uppercase or mixed-case names). |
+| [#13](https://github.com/bensonsbc/laravel-firebird/pull/13) | `avg(distinct)` keeps the `distinct` in dialect 1. |
+| [#14](https://github.com/bensonsbc/laravel-firebird/pull/14) | `whereDate()` ignores the time part in dialect 1. |
+| [#15](https://github.com/bensonsbc/laravel-firebird/pull/15) | `getViews()` with views longer than 8191 characters. |
+| [#16](https://github.com/bensonsbc/laravel-firebird/pull/16) | Computed columns reported as a virtual `generation` in the introspection. |
+| [#17](https://github.com/bensonsbc/laravel-firebird/pull/17) | Date-time objects against `DATE` columns in dialect 3. |
+| [#18](https://github.com/bensonsbc/laravel-firebird/pull/18) | `upsert()` split into chunks (256-context statement limit). |
+
+PR branches are kept only while the PR is open.
+
+### Credits
+
+- **[Alexandre Benson Smith](https://github.com/bensonsbc)** ([Thor Software](https://thorsoftware.com.br)) — author of the fork [`bensonsbc/laravel-firebird`](https://github.com/bensonsbc/laravel-firebird), foundation of this driver and of much of its functionality.
+- **[jabrugger](https://github.com/jabrugger)** — maintenance of this fork, driver fixes, regression tests and documentation.
+- **[Harry Gulliford](https://github.com/harrygulliford)** — maintainer of the base fork.
+- **[Jacques van Zuydam](https://github.com/jacquestvanzuydam)** — original author.
+- **Contributors**: mariuz, Ricardo Seriani, Victor Vilella, Donny Kurnia, Felipi Franco, Johan Weultjes, Simon Rasmussen, fesoft, selmo47, Maitrepylos, and others.
+- The **Firebird project**, the **`pdo_firebird`** extension and the **Laravel community**.
+
+License: MIT, the same as the upstream project.
