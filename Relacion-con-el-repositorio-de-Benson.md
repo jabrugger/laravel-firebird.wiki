@@ -38,6 +38,11 @@ El **estado de cada pull request** (abierto, integrado, cerrado) se sigue en el 
 | [#16](https://github.com/bensonsbc/laravel-firebird/pull/16) | Columnas calculadas informadas como `generation` virtual en la introspección. |
 | [#17](https://github.com/bensonsbc/laravel-firebird/pull/17) | Objetos de fecha con hora contra columnas `DATE` en dialecto 3. |
 | [#18](https://github.com/bensonsbc/laravel-firebird/pull/18) | `upsert()` partido en lotes (límite de 256 contextos por sentencia). |
+| [#19](https://github.com/bensonsbc/laravel-firebird/pull/19) | `insert()` por lote: una fila no reutiliza la sentencia de otra cuando sus valores necesitan otro SQL. |
+| [#20](https://github.com/bensonsbc/laravel-firebird/pull/20) | El prefijo de tablas se aplica una sola vez (`upsert()`, `insertOrIgnoreUsing()`, `truncate()`, `dropIfExists()`, `dropAllTables()`). |
+| [#21](https://github.com/bensonsbc/laravel-firebird/pull/21) | Casos límite de esquema y de dialecto 1 (tablas temporales, `change()`, introspección de decimales y dominios, fechas y horas en dialecto 1). |
+| [#22](https://github.com/bensonsbc/laravel-firebird/pull/22) | `exists()` respeta `limit()` y `offset()`. |
+| [#23](https://github.com/bensonsbc/laravel-firebird/pull/23) | Fallas de commit, rollback e inicio de transacción; conflictos de concurrencia de Firebird. |
 
 Las ramas de los PR se conservan solo mientras el PR siga abierto.
 
@@ -88,6 +93,11 @@ The **status of each pull request** (open, merged, closed) is tracked in [issue 
 | [#16](https://github.com/bensonsbc/laravel-firebird/pull/16) | Computed columns reported as a virtual `generation` in the introspection. |
 | [#17](https://github.com/bensonsbc/laravel-firebird/pull/17) | Date-time objects against `DATE` columns in dialect 3. |
 | [#18](https://github.com/bensonsbc/laravel-firebird/pull/18) | `upsert()` split into chunks (256-context statement limit). |
+| [#19](https://github.com/bensonsbc/laravel-firebird/pull/19) | Batch `insert()`: a row no longer reuses another row's statement when its values need different SQL. |
+| [#20](https://github.com/bensonsbc/laravel-firebird/pull/20) | The table prefix is applied exactly once (`upsert()`, `insertOrIgnoreUsing()`, `truncate()`, `dropIfExists()`, `dropAllTables()`). |
+| [#21](https://github.com/bensonsbc/laravel-firebird/pull/21) | Schema and dialect 1 edge cases (temporary tables, `change()`, decimal and domain introspection, dialect 1 dates and times). |
+| [#22](https://github.com/bensonsbc/laravel-firebird/pull/22) | `exists()` honors `limit()` and `offset()`. |
+| [#23](https://github.com/bensonsbc/laravel-firebird/pull/23) | Commit, rollback and begin failures; Firebird concurrency conflicts. |
 
 PR branches are kept only while the PR is open.
 

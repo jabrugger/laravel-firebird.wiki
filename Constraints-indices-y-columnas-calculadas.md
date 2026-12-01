@@ -110,6 +110,7 @@ Schema::create('calc_temp', function (Blueprint $table) {
 ```
 
 > La definición de la GTT es permanente en el esquema; solo los datos son temporales. `getTables()`/`dropAllTables()` listan solo las tablas persistentes (`relation_type = 0`), por lo que `dropAllTables()` no elimina las GTT.
+> Desde la v4.0.9, `Schema::hasTable()` y `Schema::dropIfExists()` sí ven las GTT.
 
 ---
 
@@ -219,3 +220,4 @@ Schema::create('calc_temp', function (Blueprint $table) {
 ```
 
 > The GTT definition is permanent in the schema; only the data is temporary. `getTables()`/`dropAllTables()` list only persistent tables (`relation_type = 0`), so `dropAllTables()` does not drop GTTs.
+> Since v4.0.9, `Schema::hasTable()` and `Schema::dropIfExists()` do see GTTs.

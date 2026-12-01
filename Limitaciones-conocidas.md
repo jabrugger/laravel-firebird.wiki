@@ -19,7 +19,11 @@
 - Las constraints CHECK no tienen nombre automático (Laravel no trae un `$table->check()` nativo); el único CHECK que se emite es el que lleva `enum()` en línea.
 - El cliente `fbclient` debe ser compatible con el servidor: un cliente 3.0 contra un servidor 4+/5 falla (`-204 Data type unknown`) al leer tipos nuevos (`TIMESTAMP WITH TIME ZONE`, `DECFLOAT`, `INT128`) o un `CURRENT_TIMESTAMP` crudo.
 - Un **texto** con hora en una columna `DATE` falla (comportamiento de Firebird); los objetos de fecha sí funcionan. Ver [Fechas](Fechas).
-- Si el nombre de una columna viene de datos del usuario, `function_identifiers` en `true` permite que pase una subconsulta: ver [Configuración de la conexión](Configuracion-de-la-conexion).
+- Si el nombre de una columna viene de datos del usuario, `function_identifiers` en `true` permite que pase una subconsulta: ver [Configuración de la conexión](Configuracion-de-la-conexion). Con `quote_identifiers` en `false` (modo legado) los identificadores salen sin comillas aunque `function_identifiers` sea `false`; se revisa para la 4.1 ([issue #9](https://github.com/jabrugger/laravel-firebird/issues/9)).
+- `->change()` a `enum()` no está soportado y lanza una excepción: Firebird no cambia el tipo junto con su `CHECK`. Cambiá la columna a texto y agregá el `CHECK` con una sentencia cruda.
+- `->change()` sin `default()` conserva el valor por defecto anterior (Laravel lo quitaría); se revisa para la 4.1 ([issue #11](https://github.com/jabrugger/laravel-firebird/issues/11)).
+- `insertOrIgnoreUsing()` empareja las columnas de la subconsulta por nombre, no por posición: si la subconsulta usa otros nombres, falla con `Column unknown`; se revisa para la 4.1 ([issue #10](https://github.com/jabrugger/laravel-firebird/issues/10)).
+- `PDO::ATTR_CASE` en `options` se ignora (manda `column_case`) y un valor inválido de `column_case` cae en `natural`; se revisa para la 4.1 ([issue #12](https://github.com/jabrugger/laravel-firebird/issues/12)).
 - Firebird 2.5 y PHP 8.2 están declarados pero **no se prueban** en la CI ([issue #4](https://github.com/jabrugger/laravel-firebird/issues/4)); el dialecto 1 solo se prueba en local ([issue #3](https://github.com/jabrugger/laravel-firebird/issues/3)).
 
 ---
@@ -39,5 +43,9 @@
 - CHECK constraints have no automatic name (Laravel has no native `$table->check()`); the only CHECK emitted is the one carried by an inline `enum()`.
 - The `fbclient` library must be compatible with the server: a 3.0 client against a 4+/5 server fails (`-204 Data type unknown`) when reading new types (`TIMESTAMP WITH TIME ZONE`, `DECFLOAT`, `INT128`) or a raw `CURRENT_TIMESTAMP`.
 - A date-time **string** in a `DATE` column fails (Firebird behavior); date objects do work. See [Dates](Fechas).
-- If a column name comes from user input, `function_identifiers` on (the default) lets a subquery through: see [Connection configuration](Configuracion-de-la-conexion).
+- If a column name comes from user input, `function_identifiers` on (the default) lets a subquery through: see [Connection configuration](Configuracion-de-la-conexion). With `quote_identifiers` off (legacy mode) identifiers are emitted unquoted even if `function_identifiers` is off; under review for 4.1 ([issue #9](https://github.com/jabrugger/laravel-firebird/issues/9)).
+- `->change()` to `enum()` is not supported and throws: Firebird cannot alter the type together with its `CHECK`. Change the column to a string and add the `CHECK` with a raw statement.
+- `->change()` without `default()` keeps the previous default (Laravel would drop it); under review for 4.1 ([issue #11](https://github.com/jabrugger/laravel-firebird/issues/11)).
+- `insertOrIgnoreUsing()` maps subquery columns by name, not by position: a subquery with other names fails with `Column unknown`; under review for 4.1 ([issue #10](https://github.com/jabrugger/laravel-firebird/issues/10)).
+- `PDO::ATTR_CASE` in `options` is ignored (`column_case` wins) and an invalid `column_case` value falls back to `natural`; under review for 4.1 ([issue #12](https://github.com/jabrugger/laravel-firebird/issues/12)).
 - Firebird 2.5 and PHP 8.2 are declared but **not tested** in CI ([issue #4](https://github.com/jabrugger/laravel-firebird/issues/4)); dialect 1 is only tested locally ([issue #3](https://github.com/jabrugger/laravel-firebird/issues/3)).

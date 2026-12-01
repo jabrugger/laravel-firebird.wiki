@@ -64,6 +64,7 @@ Los **valores** no se ven afectados, solo los nombres de las columnas. Una aplic
 ### Caja en la introspección del esquema
 
 Métodos como `Schema::getTables()`, `getColumns()`, `getIndexes()` y `getForeignKeys()` devuelven los nombres **en minúsculas** (normalización del *processor*), para coincidir con lo que espera Laravel. Internamente, las consultas de metadatos normalizan el nombre buscado según `uppercase_identifiers` (mayúsculas cuando está activado), de modo que `Schema::hasTable('cliente')` encuentra `CLIENTE` en una base legada.
+Desde la v4.0.9 las búsquedas también van en mayúsculas cuando `quote_identifiers` es `false` aunque `uppercase_identifiers` no esté activado, porque Firebird guarda en mayúsculas todo identificador sin comillas.
 
 > Atención en bases **mixtas** (tablas legadas en mayúsculas + tablas de Laravel en minúsculas): las operaciones que toman el nombre en minúsculas de la introspección y vuelven a emitir un identificador entre comillas pueden no coincidir con el nombre real. El driver ya lo resuelve en `dropAllTables`/`dropAllViews` (usando el nombre real del catálogo); si se encuentra otro punto sensible, reportarlo como [issue](https://github.com/jabrugger/laravel-firebird/issues).
 
@@ -147,6 +148,7 @@ Since v4.0.1 the case of result column names is controlled by the **`column_case
 ### Case in schema introspection
 
 Methods such as `Schema::getTables()`, `getColumns()`, `getIndexes()` and `getForeignKeys()` return names **in lowercase** (processor normalization), to match what Laravel expects. Internally, metadata queries normalize the looked-up name according to `uppercase_identifiers` (uppercase when enabled), so `Schema::hasTable('cliente')` finds `CLIENTE` in a legacy database.
+Since v4.0.9 lookups are also uppercased when `quote_identifiers` is `false`, even without `uppercase_identifiers`, because Firebird stores every unquoted identifier in uppercase.
 
 > Be careful with **mixed** databases (uppercase legacy tables + lowercase Laravel tables): operations that take the lowercase name from introspection and re-emit a quoted identifier may not match the real name. The driver already handles this in `dropAllTables`/`dropAllViews` (using the real catalog name); if you find another sensitive spot, report it as an [issue](https://github.com/jabrugger/laravel-firebird/issues).
 
