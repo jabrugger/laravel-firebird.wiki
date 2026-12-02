@@ -12,7 +12,16 @@ Cadena de origen: [`jacquestvanzuydam/laravel-firebird`](https://github.com/jacq
 
 Este driver se basa en el fork de **Alexandre Benson Smith** (paquete `benson/laravel-firebird`, [Thor Software](https://thorsoftware.com.br)), que aporta la base y gran parte de sus funcionalidades. **`dasu/laravel-firebird` es un fork mantenido con correcciones propias del driver, pruebas de regresión y documentación en español e inglés.** El espacio de nombres PHP sigue siendo `Benson\LaravelFirebird`.
 
-💜 Apoyá el proyecto original: [github.com/sponsors/bensonsbc](https://github.com/sponsors/bensonsbc)
+### Apoyar el proyecto
+
+Si este driver te sirve, podés apoyar a cualquiera de las personas que lo hicieron posible:
+
+- **Jacques van Zuydam** ([@jacquestvanzuydam](https://github.com/jacquestvanzuydam)) — creó el paquete original en 2015, para Laravel 5.
+- **Harry Gulliford** ([@harrygulliford](https://github.com/harrygulliford), [harrygulliford.com](https://harrygulliford.com)) — lo mantiene desde 2019 y lo publicó en Packagist, con más de veinte versiones hasta Laravel 13.
+- **Alexandre Benson Smith** ([@bensonsbc](https://github.com/bensonsbc)) — su fork es la base de este y, según su documentación, llevó la paridad funcional estimada con los drivers oficiales de ~51 % a ~96 %. 💜 **[GitHub Sponsors](https://github.com/sponsors/bensonsbc)**.
+- **[@jabrugger](https://github.com/jabrugger)** — mantiene este fork: correcciones, pruebas de regresión, CI y documentación en español e inglés.
+
+Sólo Benson tiene GitHub Sponsors habilitado; a los demás se los puede contactar por su perfil.
 
 ### Qué cambia respecto del repositorio de Benson
 
@@ -67,7 +76,16 @@ Lineage: [`jacquestvanzuydam/laravel-firebird`](https://github.com/jacquestvanzu
 
 This driver is based on the fork by **Alexandre Benson Smith** (package `benson/laravel-firebird`, [Thor Software](https://thorsoftware.com.br)), which provides its foundation and much of its functionality. **`dasu/laravel-firebird` is a maintained fork with its own driver fixes, regression tests, and Spanish and English documentation.** The PHP namespace is still `Benson\LaravelFirebird`.
 
-💜 Support the original project: [github.com/sponsors/bensonsbc](https://github.com/sponsors/bensonsbc)
+### Support the project
+
+If this driver helps you, you can support any of the people who made it possible:
+
+- **Jacques van Zuydam** ([@jacquestvanzuydam](https://github.com/jacquestvanzuydam)) — created the original package in 2015, for Laravel 5.
+- **Harry Gulliford** ([@harrygulliford](https://github.com/harrygulliford), [harrygulliford.com](https://harrygulliford.com)) — has maintained it since 2019 and published it on Packagist, with over twenty releases up to Laravel 13.
+- **Alexandre Benson Smith** ([@bensonsbc](https://github.com/bensonsbc)) — his fork is the base of this one and, per its documentation, raised the estimated functional parity with the official drivers from ~51 % to ~96 %. 💜 **[GitHub Sponsors](https://github.com/sponsors/bensonsbc)**.
+- **[@jabrugger](https://github.com/jabrugger)** — maintains this fork: fixes, regression tests, CI, and Spanish and English documentation.
+
+Only Benson has GitHub Sponsors enabled; the others can be reached through their profiles.
 
 ### How this differs from Benson's repository
 
