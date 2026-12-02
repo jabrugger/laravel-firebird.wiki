@@ -23,14 +23,14 @@
 - **`whereLike`** sigue el comportamiento de la base: `LIKE` respeta la collation de la columna (no fuerza `UPPER()`, que rompería los índices e ignoraría la collation elegida). Para una búsqueda insensible a mayúsculas y acentos, definir la columna con una collation CI/AI (p. ej. `UNICODE_CI` / `UNICODE_CI_AI`).
 - **`whereDate()`/`whereTime()` en dialecto 1** comparan año, mes y día (o la hora) como números extraídos; un valor de fecha y hora se reduce a la parte que corresponde, los segundos fraccionarios se truncan y una expresión (`DB::raw()`) pasa por la misma fórmula (v4.0.9).
 - **`avg()` en dialecto 1** devuelve un entero (`floor`) y respeta `distinct()`.
-- **`exists()`** mantiene los parámetros alineados con el SQL generado, incluso con `union`, y respeta `limit()` y `offset()` (v4.0.9).
+- **`exists()`** mantiene los parámetros alineados con el SQL generado, incluso con `union`, y respeta `limit()` y `offset()` (v4.0.9; con `join()` sin `select()`, desde la v4.0.10).
 - **`orderByRandom()`** ignora la semilla.
 - **`DB::escape($valor, binary: true)`** genera un literal hexadecimal `x'...'`.
 - **`db:show` / `db:monitor`** informan las conexiones abiertas mediante `MON$ATTACHMENTS`.
 
 ### Esquema
 
-- **`->change()`** inspecciona la definición actual de la columna y omite el `ALTER TYPE` o los cambios de nulabilidad redundantes: una migración que solo cambia el `default` no dispara `ALTER TYPE` (que Firebird rechaza en varias conversiones). Sin una conexión inspeccionable se emiten todas las sentencias (semántica estándar de Laravel de redefinición completa). Un cambio a `timestamp()->useCurrent()` se aplica con `SET DEFAULT`; un cambio a `enum()` lanza una excepción (ver [Limitaciones](Limitaciones-conocidas)).
+- **`->change()`** inspecciona la definición actual de la columna y omite el `ALTER TYPE` o los cambios de nulabilidad redundantes: una migración que solo cambia el `default` no dispara `ALTER TYPE` (que Firebird rechaza en varias conversiones). Sin una conexión inspeccionable se emiten todas las sentencias (semántica estándar de Laravel de redefinición completa). Un cambio a `timestamp()->useCurrent()` se aplica con `SET DEFAULT`; los tipos `text` (`BLOB`) y `double` ya no generan un `ALTER TYPE` que Firebird rechace (v4.0.10); un cambio a `enum()` lanza una excepción (ver [Limitaciones](Limitaciones-conocidas)).
 - **`hasTable()` y `dropIfExists()`** ven también las tablas temporales globales (v4.0.9).
 - **`dropAllTables`/`dropAllViews`** usan el nombre real del catálogo (con la caja preservada), por lo que funcionan tanto con tablas en minúsculas (creadas con comillas) como en mayúsculas (legadas, creadas sin comillas). Lo mismo vale para los nombres de las claves foráneas que `dropAllTables` borra antes que las tablas.
 - **`->from(n)` / `->startingValue(n)`** en columnas autoincrementales: en servidores con identity, `ALTER ... RESTART WITH` (con el ajuste del desfase de uno de Firebird 3, donde `RESTART WITH n` genera `n+1`); en el camino legado, `SET GENERATOR ... TO n-1`. El primer valor generado es siempre `n`, en cualquier versión.
@@ -74,14 +74,14 @@ Cuando algo falla (v4.0.9): si falla el rollback de un *savepoint*, la transacci
 - **`whereLike`** follows the database: `LIKE` honors the column collation (it does not force `UPPER()`, which would defeat indexes and ignore the chosen collation). For a case- and accent-insensitive search, define the column with a CI/AI collation (e.g. `UNICODE_CI` / `UNICODE_CI_AI`).
 - **`whereDate()`/`whereTime()` in dialect 1** compare year, month and day (or the time) as extracted numbers; a date-time value is reduced to the relevant part, fractional seconds are truncated and an expression (`DB::raw()`) goes through the same formula (v4.0.9).
 - **`avg()` in dialect 1** returns an integer (`floor`) and honors `distinct()`.
-- **`exists()`** keeps its parameters aligned with the generated SQL, even with `union`, and honors `limit()` and `offset()` (v4.0.9).
+- **`exists()`** keeps its parameters aligned with the generated SQL, even with `union`, and honors `limit()` and `offset()` (v4.0.9; with a `join()` and no `select()`, since v4.0.10).
 - **`orderByRandom()`** ignores the seed.
 - **`DB::escape($value, binary: true)`** produces a hexadecimal literal `x'...'`.
 - **`db:show` / `db:monitor`** report open connections through `MON$ATTACHMENTS`.
 
 ### Schema
 
-- **`->change()`** inspects the column's current definition and skips redundant `ALTER TYPE` or nullability changes: a migration that only changes the `default` does not trigger `ALTER TYPE` (which Firebird rejects for several conversions). Without an inspectable connection every statement is emitted (standard Laravel full-redefinition semantics). A change to `timestamp()->useCurrent()` is applied with `SET DEFAULT`; a change to `enum()` throws (see [Limitations](Limitaciones-conocidas)).
+- **`->change()`** inspects the column's current definition and skips redundant `ALTER TYPE` or nullability changes: a migration that only changes the `default` does not trigger `ALTER TYPE` (which Firebird rejects for several conversions). Without an inspectable connection every statement is emitted (standard Laravel full-redefinition semantics). A change to `timestamp()->useCurrent()` is applied with `SET DEFAULT`; `text` (`BLOB`) and `double` columns no longer emit an `ALTER TYPE` that Firebird rejects (v4.0.10); a change to `enum()` throws (see [Limitations](Limitaciones-conocidas)).
 - **`hasTable()` and `dropIfExists()`** also see global temporary tables (v4.0.9).
 - **`dropAllTables`/`dropAllViews`** use the real catalog name (case preserved), so they work with lowercase tables (created quoted) and uppercase ones (legacy, created unquoted). The same applies to the foreign key names that `dropAllTables` drops before the tables.
 - **`->from(n)` / `->startingValue(n)`** on auto-increment columns: on identity servers, `ALTER ... RESTART WITH` (adjusting for Firebird 3's off-by-one, where `RESTART WITH n` generates `n+1`); on the legacy path, `SET GENERATOR ... TO n-1`. The first generated value is always `n`, on any version.

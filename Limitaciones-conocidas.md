@@ -24,6 +24,8 @@
 - `->change()` sin `default()` conserva el valor por defecto anterior (Laravel lo quitaría); se revisa para la 4.1 ([issue #11](https://github.com/jabrugger/laravel-firebird/issues/11)).
 - `insertOrIgnoreUsing()` empareja las columnas de la subconsulta por nombre, no por posición: si la subconsulta usa otros nombres, falla con `Column unknown`; se revisa para la 4.1 ([issue #10](https://github.com/jabrugger/laravel-firebird/issues/10)).
 - `PDO::ATTR_CASE` en `options` se ignora (manda `column_case`) y un valor inválido de `column_case` cae en `natural`; se revisa para la 4.1 ([issue #12](https://github.com/jabrugger/laravel-firebird/issues/12)).
+- `exists()` con `limit()`/`offset()`, `join()` sin `select()` y además `union` o `distinct()` falla porque la tabla derivada repite columnas: indicá un `select()` explícito.
+- En Firebird 2.5 o dialecto 1, los generadores y triggers del autoincremento no llevan el prefijo de tablas: dos prefijos en la misma base chocan ([issue #13](https://github.com/jabrugger/laravel-firebird/issues/13), 4.1).
 - Firebird 2.5 y PHP 8.2 están declarados pero **no se prueban** en la CI ([issue #4](https://github.com/jabrugger/laravel-firebird/issues/4)); el dialecto 1 solo se prueba en local ([issue #3](https://github.com/jabrugger/laravel-firebird/issues/3)).
 
 ---
@@ -48,4 +50,6 @@
 - `->change()` without `default()` keeps the previous default (Laravel would drop it); under review for 4.1 ([issue #11](https://github.com/jabrugger/laravel-firebird/issues/11)).
 - `insertOrIgnoreUsing()` maps subquery columns by name, not by position: a subquery with other names fails with `Column unknown`; under review for 4.1 ([issue #10](https://github.com/jabrugger/laravel-firebird/issues/10)).
 - `PDO::ATTR_CASE` in `options` is ignored (`column_case` wins) and an invalid `column_case` value falls back to `natural`; under review for 4.1 ([issue #12](https://github.com/jabrugger/laravel-firebird/issues/12)).
+- `exists()` with `limit()`/`offset()`, a `join()` without `select()` and also `union` or `distinct()` fails because the derived table repeats columns: use an explicit `select()`.
+- On Firebird 2.5 or dialect 1, auto-increment generators and triggers omit the table prefix: two prefixes in one database collide ([issue #13](https://github.com/jabrugger/laravel-firebird/issues/13), 4.1).
 - Firebird 2.5 and PHP 8.2 are declared but **not tested** in CI ([issue #4](https://github.com/jabrugger/laravel-firebird/issues/4)); dialect 1 is only tested locally ([issue #3](https://github.com/jabrugger/laravel-firebird/issues/3)).
