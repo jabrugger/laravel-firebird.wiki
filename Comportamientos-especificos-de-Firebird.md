@@ -24,6 +24,9 @@
 - **`whereDate()`/`whereTime()` en dialecto 1** comparan año, mes y día (o la hora) como números extraídos; un valor de fecha y hora se reduce a la parte que corresponde, los segundos fraccionarios se truncan y una expresión (`DB::raw()`) pasa por la misma fórmula (v4.0.9).
 - **`avg()` en dialecto 1** devuelve un entero (`floor`) y respeta `distinct()`.
 - **`exists()`** mantiene los parámetros alineados con el SQL generado, incluso con `union`, y respeta `limit()` y `offset()` (v4.0.9; con `join()` sin `select()`, desde la v4.0.10).
+- **`delete()` y `update()`** respetan `orderBy()`, `limit()` y `offset()` con `ORDER BY ... ROWS` (v4.0.11; antes afectaban todas las filas del `where`). `updateOrInsert()` actualiza una sola fila, como en los demás motores.
+- **Operadores bit a bit** (`where('flags', '&', 4)`, también en `having()`) se traducen a `BIN_AND`, `BIN_OR`, `BIN_XOR`, `BIN_SHL` y `BIN_SHR`; la condición se cumple si el resultado no es cero (v4.0.11).
+- **`whereRowValues()`** con `=` o `<>` se compara columna por columna (v4.0.11).
 - **`orderByRandom()`** ignora la semilla.
 - **`DB::escape($valor, binary: true)`** genera un literal hexadecimal `x'...'`.
 - **`db:show` / `db:monitor`** informan las conexiones abiertas mediante `MON$ATTACHMENTS`.
@@ -75,6 +78,9 @@ Cuando algo falla (v4.0.9): si falla el rollback de un *savepoint*, la transacci
 - **`whereDate()`/`whereTime()` in dialect 1** compare year, month and day (or the time) as extracted numbers; a date-time value is reduced to the relevant part, fractional seconds are truncated and an expression (`DB::raw()`) goes through the same formula (v4.0.9).
 - **`avg()` in dialect 1** returns an integer (`floor`) and honors `distinct()`.
 - **`exists()`** keeps its parameters aligned with the generated SQL, even with `union`, and honors `limit()` and `offset()` (v4.0.9; with a `join()` and no `select()`, since v4.0.10).
+- **`delete()` and `update()`** honor `orderBy()`, `limit()` and `offset()` through `ORDER BY ... ROWS` (v4.0.11; they used to affect every matching row). `updateOrInsert()` updates a single row, as on other databases.
+- **Bitwise operators** (`where('flags', '&', 4)`, also in `having()`) become `BIN_AND`, `BIN_OR`, `BIN_XOR`, `BIN_SHL` and `BIN_SHR`; the condition holds when the result is not zero (v4.0.11).
+- **`whereRowValues()`** with `=` or `<>` is compared column by column (v4.0.11).
 - **`orderByRandom()`** ignores the seed.
 - **`DB::escape($value, binary: true)`** produces a hexadecimal literal `x'...'`.
 - **`db:show` / `db:monitor`** report open connections through `MON$ATTACHMENTS`.

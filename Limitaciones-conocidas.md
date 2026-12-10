@@ -16,6 +16,8 @@
 - En servidores 2.5, volver `NOT NULL` una columna con `->change()` escribe el indicador directamente en la tabla de sistema y **no valida las filas existentes**: los NULL ya grabados permanecen y solo aparecen tras un ciclo de backup/restore. Hay que asegurarse de que la columna no tenga NULL antes de modificarla.
 - Las columnas booleanas legadas (`CHAR(1)` creadas por versiones viejas del driver) siguen funcionando para `insert`/`where` con `'0'`/`'1'`; pero en un servidor 3+, `upsert()` con un `bool` de PHP castea la fuente como `BOOLEAN`: para columnas `CHAR(1)` legadas hay que pasar `'0'`/`'1'` (o enteros) en el `upsert`.
 - `orderByRandom()` ignora la semilla.
+- `whereRowValues()` con `<`, `>`, `<=` o `>=` lanza una excepción: Firebird no tiene constructores de fila y un orden lexicográfico necesitaría repetir parámetros. Con `=` y `<>` funciona.
+- `->change()` no puede cambiar `charset()` ni `collation()`: Firebird no los acepta en `ALTER ... TYPE`. Hay que crear una columna nueva y copiar los datos.
 - Las constraints CHECK no tienen nombre automático (Laravel no trae un `$table->check()` nativo); el único CHECK que se emite es el que lleva `enum()` en línea.
 - El cliente `fbclient` debe ser compatible con el servidor: un cliente 3.0 contra un servidor 4+/5 falla (`-204 Data type unknown`) al leer tipos nuevos (`TIMESTAMP WITH TIME ZONE`, `DECFLOAT`, `INT128`) o un `CURRENT_TIMESTAMP` crudo.
 - Un **texto** con hora en una columna `DATE` falla (comportamiento de Firebird); los objetos de fecha sí funcionan. Ver [Fechas](Fechas).
@@ -42,6 +44,8 @@
 - On 2.5 servers, making a column `NOT NULL` with `->change()` writes the flag directly into the system table and **does not validate existing rows**: NULLs already stored remain and only show up after a backup/restore cycle. Make sure the column has no NULLs before changing it.
 - Legacy boolean columns (`CHAR(1)` created by old driver versions) keep working for `insert`/`where` with `'0'`/`'1'`; but on a 3+ server, `upsert()` with a PHP `bool` casts the source as `BOOLEAN`: for legacy `CHAR(1)` columns pass `'0'`/`'1'` (or integers) in the `upsert`.
 - `orderByRandom()` ignores the seed.
+- `whereRowValues()` with `<`, `>`, `<=` or `>=` throws an exception: Firebird has no row constructors and a lexicographic comparison would need repeated parameters. `=` and `<>` work.
+- `->change()` cannot change `charset()` or `collation()`: Firebird rejects them in `ALTER ... TYPE`. Add a new column and copy the data instead.
 - CHECK constraints have no automatic name (Laravel has no native `$table->check()`); the only CHECK emitted is the one carried by an inline `enum()`.
 - The `fbclient` library must be compatible with the server: a 3.0 client against a 4+/5 server fails (`-204 Data type unknown`) when reading new types (`TIMESTAMP WITH TIME ZONE`, `DECFLOAT`, `INT128`) or a raw `CURRENT_TIMESTAMP`.
 - A date-time **string** in a `DATE` column fails (Firebird behavior); date objects do work. See [Dates](Fechas).
