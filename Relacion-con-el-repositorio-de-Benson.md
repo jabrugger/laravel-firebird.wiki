@@ -52,6 +52,9 @@ El **estado de cada pull request** (abierto, integrado, cerrado) se sigue en el 
 | [#21](https://github.com/bensonsbc/laravel-firebird/pull/21) | Casos límite de esquema y de dialecto 1 (tablas temporales, `change()`, introspección de decimales y dominios, fechas y horas en dialecto 1). |
 | [#22](https://github.com/bensonsbc/laravel-firebird/pull/22) | `exists()` respeta `limit()` y `offset()`. |
 | [#23](https://github.com/bensonsbc/laravel-firebird/pull/23) | Fallas de commit, rollback e inicio de transacción; conflictos de concurrencia de Firebird. |
+| [#24](https://github.com/bensonsbc/laravel-firebird/pull/24) | `update()` y `delete()` respetan `orderBy()`, `limit()` y `offset()` (antes afectaban todas las filas). |
+| [#25](https://github.com/bensonsbc/laravel-firebird/pull/25) | Operadores bit a bit y `whereRowValues()` con `=` o `<>`. |
+| [#26](https://github.com/bensonsbc/laravel-firebird/pull/26) | Un alias ya entrecomillado no se vuelve a entrecomillar. |
 
 Las ramas de los PR se conservan solo mientras el PR siga abierto.
 
@@ -116,6 +119,9 @@ The **status of each pull request** (open, merged, closed) is tracked in [issue 
 | [#21](https://github.com/bensonsbc/laravel-firebird/pull/21) | Schema and dialect 1 edge cases (temporary tables, `change()`, decimal and domain introspection, dialect 1 dates and times). |
 | [#22](https://github.com/bensonsbc/laravel-firebird/pull/22) | `exists()` honors `limit()` and `offset()`. |
 | [#23](https://github.com/bensonsbc/laravel-firebird/pull/23) | Commit, rollback and begin failures; Firebird concurrency conflicts. |
+| [#24](https://github.com/bensonsbc/laravel-firebird/pull/24) | `update()` and `delete()` honor `orderBy()`, `limit()` and `offset()` (they used to affect every matching row). |
+| [#25](https://github.com/bensonsbc/laravel-firebird/pull/25) | Bitwise operators and `whereRowValues()` with `=` or `<>`. |
+| [#26](https://github.com/bensonsbc/laravel-firebird/pull/26) | An already quoted alias is not quoted again. |
 
 PR branches are kept only while the PR is open.
 
