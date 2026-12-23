@@ -55,6 +55,7 @@ El **estado de cada pull request** (abierto, integrado, cerrado) se sigue en el 
 | [#24](https://github.com/bensonsbc/laravel-firebird/pull/24) | `update()` y `delete()` respetan `orderBy()`, `limit()` y `offset()` (antes afectaban todas las filas). |
 | [#25](https://github.com/bensonsbc/laravel-firebird/pull/25) | Operadores bit a bit y `whereRowValues()` con `=` o `<>`. |
 | [#26](https://github.com/bensonsbc/laravel-firebird/pull/26) | Un alias ya entrecomillado no se vuelve a entrecomillar. |
+| [#27](https://github.com/bensonsbc/laravel-firebird/pull/27) | `sum()` sobre `BIGINT` o `DECIMAL(10+)` en Firebird 4+: `SET BIND OF INT128` al conectar (opción `bind_int128`). |
 
 Las ramas de los PR se conservan solo mientras el PR siga abierto.
 
@@ -122,6 +123,7 @@ The **status of each pull request** (open, merged, closed) is tracked in [issue 
 | [#24](https://github.com/bensonsbc/laravel-firebird/pull/24) | `update()` and `delete()` honor `orderBy()`, `limit()` and `offset()` (they used to affect every matching row). |
 | [#25](https://github.com/bensonsbc/laravel-firebird/pull/25) | Bitwise operators and `whereRowValues()` with `=` or `<>`. |
 | [#26](https://github.com/bensonsbc/laravel-firebird/pull/26) | An already quoted alias is not quoted again. |
+| [#27](https://github.com/bensonsbc/laravel-firebird/pull/27) | `sum()` over `BIGINT` or `DECIMAL(10+)` on Firebird 4+: `SET BIND OF INT128` on connect (`bind_int128` option). |
 
 PR branches are kept only while the PR is open.
 
